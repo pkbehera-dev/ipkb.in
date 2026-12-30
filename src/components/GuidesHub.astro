@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import { Icon } from '@astrojs/starlight/components';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+
+const docs = await getCollection('docs');
+
+const ICON_MAP: Record<string, StarlightIcon> = {
+  'guides/playbooks': 'puzzle',
+  'guides/tutorials': 'open-book',
+  'guides/checklists': 'approve-check-circle',
+  'guides/reference': 'list-format',
+};
+
+const getCleanId = (id: string) => id.replace(/\/index$/, '').replace(/\/$/, '');
+
+const allGuidesDocs = docs.filter(
+  (d) => d.id.startsWith('guides/') && d.id !== 'guides' && d.id !== 'guides/index'
+);
+
+// Auto-detect: guides/<format> (2 segments) = format index; guides/<format>/<slug> (3+) = individual guide
+const formatEntries = allGuidesDocs
+  .filter((d) => getCleanId(d.id).split('/').length === 2)
+  .sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99));
+
+const standaloneGuides = allGuidesDocs.filter(
+  (d) => getCleanId(d.id).split('/').length >= 3
+);
+
+const estimateReadTime = (body?: string) => {
+  const words = (body ?? '').split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.round(words / 180))} min`;
+};
+
+const formatCards = formatEntries.map((entry) => {
+  const cleanId = getCleanId(entry.id);
+  const count = standaloneGuides.filter((g) => getCleanId(g.id).startsWith(`${cleanId}/`)).length;
+
+  return {
+    id: cleanId,
+    href: `/${cleanId}/`,
+    title: entry.data.title,
+    description: entry.data.description ?? '',
+    icon: ICON_MAP[cleanId] ?? 'open-book',
+    pill: `${count} ${count === 1 ? 'guide' : 'guides'}`,
+  };
+});
+
+// Dynamic Featured / Start Here cards (featured guides first, then remaining guides/formats)
+const flagged = standaloneGuides.filter((d) => d.data.featured === true);
+const pool = [
+  ...flagged,
+  ...standaloneGuides.filter((d) => d.data.featured !== true),
+  ...formatEntries,
+].slice(0, 3);
+
+const featuredCards = pool.map((entry) => {
+  const cleanId = getCleanId(entry.id);
+  return {
+    href: `/${cleanId}/`,
+    label: `${entry.data.tags?.[0] ?? 'Guide'} · ${estimateReadTime(entry.body)}`,
+    title: entry.data.title,
+    description: entry.data.description ?? '',
+  };
+});
+
+// Dynamic Recently Updated list
+const recentSource = standaloneGuides.length > 0 ? standaloneGuides : formatEntries;
+const recentPages = [...recentSource]
+  .sort((a, b) => {
+    const aTime = a.data.updated?.getTime() ?? 0;
+    const bTime = b.data.updated?.getTime() ?? 0;
+    if (aTime !== bTime) return bTime - aTime;
+    return a.data.title.localeCompare(b.data.title);
+  })
+  .slice(0, 5)
+  .map((entry) => {
+    const cleanId = getCleanId(entry.id);
+    const formatSlug = cleanId.split('/')[1] ?? 'guide';
+    const tag = entry.data.tags?.[0] ?? 'guide';
+    const dateLabel = entry.data.updated
+      ? entry.data.updated.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+      : estimateReadTime(entry.body);
+
+    return {
+      href: `/${cleanId}/`,
+      title: entry.data.title,
+      format: formatSlug,
+      tag,
+      dateLabel,
+    };
+  });
+---
+
+<nav class="ipkb-dir-filters" aria-label="Jump to guides category">
+  <a class="ipkb-filter-pill is-active" href="/guides/">All</a>
+  {
+    formatCards.map((card) => (
+      <a class="ipkb-filter-pill" href={card.href}>
+        {card.title}
+      </a>
+    ))
+  }
+</nav>
+
+<h2 class="ipkb-dir-section-title ipkb-guides-first-heading">Featured / Start Here</h2>
+
+<div class="ipkb-alt-strip">
+  {
+    featuredCards.map((card) => (
+      <a class="ipkb-alt-card" href={card.href}>
+        <span class="ipkb-alt-label">{card.label}</span>
+        <strong>{card.title}</strong>
+        <span class="ipkb-alt-desc">{card.description}</span>
+      </a>
+    ))
+  }
+</div>
+
+<h2 class="ipkb-dir-section-title">Browse by Format</h2>
+
+<div class="ipkb-dir-grid">
+  {
+    formatCards.map((card) => (
+      <a class="ipkb-home-card" href={card.href}>
+        <div class="ipkb-home-card-top">
+          <div class="ipkb-home-card-title">
+            <span class="ipkb-home-icon-badge" aria-hidden="true">
+              <Icon name={card.icon} class="ipkb-home-card-icon" size="1rem" />
+            </span>
+            <span>{card.title}</span>
+          </div>
+          <span class="ipkb-home-pill">{card.pill}</span>
+        </div>
+        <p>{card.description}</p>
+      </a>
+    ))
+  }
+</div>
+
+<h2 class="ipkb-dir-section-title">Recently Updated</h2>
+
+<div class="ipkb-recent-list">
+  {
+    recentPages.map((item) => (
+      <a class="ipkb-recent-row" href={item.href}>
+        <span class="ipkb-recent-title">{item.title}</span>
+        <span class="ipkb-recent-meta">
+          <span class="ipkb-item-tag">{item.format}</span>
+          <span class="ipkb-item-tag">#{item.tag}</span>
+          <span class="ipkb-recent-time">{item.dateLabel}</span>
+        </span>
+      </a>
+    ))
+  }
+</div>

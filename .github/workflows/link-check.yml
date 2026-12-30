@@ -1,0 +1,37 @@
+name: Weekly Link Check
+
+on:
+  schedule:
+    - cron: '0 3 * * 1' # Every Monday at 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  lychee:
+    name: Check directory & guide links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Lychee link checker
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --max-retries 2
+            --timeout 20
+            --exclude 'mailto:'
+            --exclude 'https://github.com/pkbehera-dev/ipkb.in/edit/'
+            --exclude 'https://github.com/pkbehera-dev/ipkb.in/archive/'
+            './docs/directory/data/*.yaml'
+            './docs/guides/**/*.md'
+          fail: false
+
+      - name: Log summary
+        run: echo "Lychee check complete. Review lychee/out.md artifact if broken links were found."

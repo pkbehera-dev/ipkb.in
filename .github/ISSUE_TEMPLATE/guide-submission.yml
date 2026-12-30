@@ -1,0 +1,39 @@
+name: Suggest a Guide
+description: Propose a new Playbook, Tutorial, Checklist, or Reference guide for IPKB.in.
+title: "[Guide] "
+labels: ["guide"]
+body:
+  - type: dropdown
+    id: format
+    attributes:
+      label: Guide Format
+      options:
+        - Playbook (end-to-end multi-tool plan)
+        - Tutorial (step-by-step single tool setup)
+        - Checklist (5-minute yes/no routine)
+        - Reference (snippets, cheat sheet, or template)
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Proposed Title
+      placeholder: "Example: Setting up rclone crypt on Android"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Short Summary & Key Steps
+      placeholder: What problem does this solve? Include any commands or tools covered.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Tested and SFW / legal
+          required: true
+        - label: I am happy to credit it under CC BY-SA 4.0 (guides) and MIT (code snippets)
+          required: true

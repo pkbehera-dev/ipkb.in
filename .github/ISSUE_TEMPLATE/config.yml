@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribution Rules & Templates
+    url: https://ipkb.in/contribute/
+    about: Exact 7-field YAML format, guide writing rules, and PR scope policy.
+  - name: Start Here & Safety Guide
+    url: https://ipkb.in/start/
+    about: How IPKB.in works, SHA-256 verification, and badge definitions.
+  - name: Legal, Privacy, or Security Report
+    url: mailto:legal@ipkb.in?subject=IPKB%20Legal%20%2F%20Takedown
+    about: Email legal@ipkb.in for takedowns, privacy, licensing, or security reports (do not open a public issue for vulnerabilities).

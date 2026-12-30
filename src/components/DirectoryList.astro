@@ -1,0 +1,121 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const dataset = await getEntry('directoryData', id);
+
+if (!dataset) {
+  throw new Error(`Missing directoryData YAML entry for "${id}" in docs/directory/data/${id}.yaml`);
+}
+
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+
+const isExternal = (url: string) => /^https?:\/\//i.test(url);
+
+const formatUpdated = (date: Date) => {
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const year = date.getUTCFullYear();
+  return `${day}.${month}.${year}`;
+};
+
+const formatAccount = (account: string) => {
+  if (account === 'Optional') return 'Account Optional';
+  if (account === 'Required') return 'Account Required';
+  return account;
+};
+
+const formatOffline = (offline: string) => {
+  if (offline === 'Partial') return 'Partially Offline';
+  return offline;
+};
+---
+
+{dataset.data.kind === 'tools' &&
+  dataset.data.groups.map((group) => (
+    <section>
+      <h2 id={slugify(group.title)}>{group.title}</h2>
+      <ul class="ipkb-dir-list">
+        {group.entries.map((item) => {
+          const metaParts = [
+            item.license,
+            item.ads,
+            formatAccount(item.account),
+            formatOffline(item.offline),
+            item.cost,
+            item.platforms.join(', '),
+            `Updated: ${formatUpdated(item.verified)}`,
+          ];
+          return (
+            <li>
+              <strong>
+                <a
+                  href={item.url}
+                  {...(isExternal(item.url) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {item.name}
+                </a>
+              </strong>{' '}
+              &mdash; {item.description}
+              <span class="ipkb-meta-line">{metaParts.join(' · ')}</span>
+            </li>
+          );
+        })}
+      </ul>
+      {group.note && (
+        <blockquote>
+          <p>{group.note}</p>
+        </blockquote>
+      )}
+    </section>
+  ))}
+
+{dataset.data.kind === 'alternatives' &&
+  dataset.data.groups.map((group) => (
+    <section>
+      <h2 id={slugify(group.title)}>{group.title}</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Instead of</th>
+            <th>Try</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          {group.rows.map((row) => (
+            <tr>
+              <td>{row.insteadOf}</td>
+              <td>
+                <strong>
+                  <a href={row.url} target="_blank" rel="noopener noreferrer">
+                    {row.try}
+                  </a>
+                </strong>
+                {row.extra?.map((alt) => (
+                  <>
+                    {' / '}
+                    <strong>
+                      <a href={alt.url} target="_blank" rel="noopener noreferrer">
+                        {alt.name}
+                      </a>
+                    </strong>
+                  </>
+                ))}
+              </td>
+              <td>{row.why}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}

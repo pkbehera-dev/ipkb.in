@@ -1,0 +1,60 @@
+name: Directory Entry / Broken Link
+description: Suggest a new tool, update an existing listing, or report a dead / unsafe / ad-filled link.
+title: "[Directory] "
+labels: ["directory"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep **IPKB.in** accurate, SFW, and legal.
+        Only official links (GitHub Releases, F-Droid, or verified project websites) are accepted.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Submission Type
+      options:
+        - New Tool
+        - Update Existing Entry
+        - Broken / Dead Link
+        - Sold / Ad-Filled / Unsafe Tool
+        - Suggest FOSS Alternative
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Tool Name & Official URL
+      placeholder: "Example: RethinkDNS — https://rethinkdns.com/"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Directory Category
+      options:
+        - Android Apps (android.yaml)
+        - Windows & Desktop (desktop.yaml)
+        - Cloud & Encryption (cloud-encryption.yaml)
+        - CLI & Termux (cli-termux.yaml)
+        - Web & Dev Tools (web-dev.yaml)
+        - Alternatives (alternatives.yaml)
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: License Type
+      options:
+        - Open Source
+        - Source-Available
+        - Freeware
+        - Freemium
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 1-Line Neutral Description or Issue Note
+      placeholder: What does this tool do (or what broke / changed)?
+    validations:
+      required: true

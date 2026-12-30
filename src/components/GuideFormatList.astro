@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  format: string;
+}
+
+const { format } = Astro.props;
+const docs = await getCollection('docs');
+
+const prefix = `guides/${format}/`;
+
+const estimateReadTime = (body?: string) => {
+  const words = (body ?? '').split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.round(words / 180))} min`;
+};
+
+const entries = docs
+  .filter((d) => {
+    if (!d.id.startsWith(prefix)) return false;
+    // Exclude the format's own index page
+    if (d.id === `${prefix}index` || d.id === `guides/${format}`) return false;
+    return true;
+  })
+  .sort((a, b) => {
+    const aTime = a.data.updated?.getTime() ?? 0;
+    const bTime = b.data.updated?.getTime() ?? 0;
+    if (aTime !== bTime) return bTime - aTime;
+    return a.data.title.localeCompare(b.data.title);
+  })
+  .map((entry) => ({
+    href: `/${entry.id.replace(/\/$/, '')}/`,
+    title: entry.data.title,
+    description: entry.data.description ?? '',
+    readTime: estimateReadTime(entry.body),
+    tags: entry.data.tags ?? [],
+    status: entry.data.status,
+  }));
+---
+
+{entries.length > 0 ? (
+  <div class="ipkb-entry-list not-content">
+    {entries.map((entry) => (
+      <a class="ipkb-entry-card" href={entry.href}>
+        <div class="ipkb-entry-head">
+          <strong>{entry.title}</strong>
+          <span class="ipkb-item-tag">{entry.readTime}</span>
+        </div>
+        <p>{entry.description}</p>
+        {entry.tags.length > 0 && (
+          <div class="ipkb-tag-row">
+            {entry.tags.map((tag) => (
+              <span class="ipkb-item-tag">#{tag}</span>
+            ))}
+          </div>
+        )}
+      </a>
+    ))}
+  </div>
+) : (
+  <div class="ipkb-entry-list not-content">
+    <div class="ipkb-entry-card">
+      <div class="ipkb-entry-head">
+        <strong>No {format.replace('-', ' ')} published yet</strong>
+        <span class="ipkb-item-tag">Open for PRs</span>
+      </div>
+      <p>
+        Add a plain <code>.md</code> file under <code>docs/guides/{format}/</code> to list it here
+        automatically. See <a href="/contribute/#guide-writing-rules-by-format">Guide Writing Rules</a>.
+      </p>
+    </div>
+  </div>
+)}
