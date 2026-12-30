@@ -9,7 +9,7 @@ Please **do not** open a public GitHub issue for security vulnerabilities.
 Instead, report privately via either:
 
 - **Email:** [legal@ipkb.in](mailto:legal@ipkb.in?subject=IPKB%20Security%20Report) *(include `IPKB Security Report` in the subject)*
-- **GitHub Private Security Advisory:** `Security → Advisories → Report a vulnerability` on [github.com/pkbehera-dev/ipkb](https://github.com/pkbehera-dev/ipkb)
+- **GitHub Private Security Advisory:** `Security → Advisories → Report a vulnerability` on [github.com/pkbehera-dev/ipkb.in](https://github.com/pkbehera-dev/ipkb.in)
 
 ## In Scope
 

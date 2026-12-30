@@ -108,7 +108,7 @@ export default defineConfig({
       pagefind: true,
       routeMiddleware: './src/routeData.ts',
       editLink: {
-        baseUrl: 'https://github.com/pkbehera-dev/ipkb/edit/main/',
+        baseUrl: 'https://github.com/pkbehera-dev/ipkb.in/edit/main/',
       },
       social: [
         {

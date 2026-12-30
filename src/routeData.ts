@@ -8,7 +8,7 @@ const slugify = (text: string) =>
     .trim()
     .replace(/\s+/g, '-');
 
-const GITHUB_EDIT_BASE = 'https://github.com/pkbehera-dev/ipkb/edit/main/docs/';
+const GITHUB_EDIT_BASE = 'https://github.com/pkbehera-dev/ipkb.in/edit/main/docs/';
 
 /**
  * IPKB.in Route Rules:

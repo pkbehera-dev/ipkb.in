@@ -211,6 +211,6 @@ Description / Issue Note: (1 line)
 
 ## Offline Backup & Project Info
 
-- **[Download Raw Markdown Mirror (.zip)](https://github.com/pkbehera-dev/ipkb/archive/refs/heads/main.zip)** — Keep a complete offline copy of IPKB.in's source Markdown.
+- **[Download Raw Markdown Mirror (.zip)](https://github.com/pkbehera-dev/ipkb.in/archive/refs/heads/main.zip)** — Keep a complete offline copy of IPKB.in's source Markdown.
 - **[About & Licenses](/about/)** — Mission, MIT / CC BY-SA 4.0 summary, and maintainer info.
 - **[Transparency & Hosting](/transparency/)** — How `ipkb.in` is hosted and kept free.

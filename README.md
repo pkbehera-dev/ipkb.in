@@ -4,7 +4,7 @@ A fast, static, ad-free, open-source hub for vetted free/FOSS tools, practical g
 
 - **Live site:** https://ipkb.in
 - **Maintainer:** [Pradyumna Behera](https://pkbehera.in)
-- **Offline Markdown Mirror:** [Download `.zip`](https://github.com/pkbehera-dev/ipkb/archive/refs/heads/main.zip)
+- **Offline Markdown Mirror:** [Download `.zip`](https://github.com/pkbehera-dev/ipkb.in/archive/refs/heads/main.zip)
 
 ---
 
