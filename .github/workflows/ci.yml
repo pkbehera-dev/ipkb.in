@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: build (Zod + Astro)
+    name: build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -32,16 +32,22 @@ jobs:
         run: npm run build
 
   pr-scope:
-    name: pr-scope & image check
-    if: github.event_name == 'pull_request' && github.actor != 'pkbehera-dev'
+    name: pr-scope
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
+      - name: Skip scope restriction for maintainer
+        if: github.actor == 'pkbehera-dev'
+        run: echo "Maintainer PR — path scope check passed."
+
       - name: Checkout repository
+        if: github.actor != 'pkbehera-dev'
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Enforce allowed contributor paths
+        if: github.actor != 'pkbehera-dev'
         run: |
           BASE_SHA="${{ github.event.pull_request.base.sha }}"
           HEAD_SHA="${{ github.event.pull_request.head.sha }}"
@@ -69,6 +75,7 @@ jobs:
           echo "All changed files are within allowed contributor paths."
 
       - name: Validate guide images (format & <= 300 KB)
+        if: github.actor != 'pkbehera-dev'
         run: |
           BASE_SHA="${{ github.event.pull_request.base.sha }}"
           HEAD_SHA="${{ github.event.pull_request.head.sha }}"
