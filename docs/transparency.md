@@ -22,7 +22,7 @@ Everything is intentionally simple, static, and easy to audit:
 - **Content & Data:** Plain **Markdown / MDX** guides under `docs/guides/` and **Zod-validated YAML** tool listings under `docs/directory/data/` — live counts, sidebars, and tables are all generated at build time.
 - **Search:** **Pagefind** static search index built at deploy time — runs locally inside your browser with zero external search APIs.
 - **Hosting & CDN:** **Cloudflare Pages** (free tier for static sites, automatic HTTPS, global edge caching).
-- **Source & Mirrors:** Public on **[GitHub](https://github.com/pkbehera-dev)** with a direct **[raw `.zip` mirror](https://github.com/pkbehera-dev/ipkb.in/archive/refs/heads/main.zip)**.
+- **Source & Mirrors:** Public on **[GitHub](https://github.com/pkbehera-dev)** with a direct **[raw `.zip` mirror](https://github.com/pkbehera-dev/ipkb/archive/refs/heads/main.zip)**.
 
 ---
 

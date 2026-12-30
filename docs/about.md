@@ -51,7 +51,7 @@ IPKB.in keeps a **maintained, SFW, and legal** collection where:
 
 Anyone can keep a complete offline copy of IPKB.in's source files (YAML data + Markdown guides):
 
-- **[Download Raw Markdown & YAML Mirror (.zip)](https://github.com/pkbehera-dev/ipkb.in/archive/refs/heads/main.zip)**
+- **[Download Raw Markdown & YAML Mirror (.zip)](https://github.com/pkbehera-dev/ipkb/archive/refs/heads/main.zip)**
 
 ---
 

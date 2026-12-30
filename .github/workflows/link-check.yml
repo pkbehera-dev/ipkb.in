@@ -27,8 +27,8 @@ jobs:
             --max-retries 2
             --timeout 20
             --exclude 'mailto:'
-            --exclude 'https://github.com/pkbehera-dev/ipkb.in/edit/'
-            --exclude 'https://github.com/pkbehera-dev/ipkb.in/archive/'
+            --exclude 'https://github.com/pkbehera-dev/ipkb/edit/'
+            --exclude 'https://github.com/pkbehera-dev/ipkb/archive/'
             './docs/directory/data/*.yaml'
             './docs/guides/**/*.md'
           fail: false
