@@ -1,0 +1,88 @@
+# IPKB.in Directory — FOSS Alternatives
+# Side-by-side swaps for proprietary or ad-cluttered defaults.
+
+kind: alternatives
+order: 6
+groups:
+  - title: Google Drive & Cloud Storage
+    rows:
+      - insteadOf: Google Drive (sync/backup)
+        try: Syncthing
+        url: https://syncthing.net/
+        why: Encrypted P2P sync directly between your devices — no cloud quota
+      - insteadOf: Unencrypted cloud folders
+        try: Cryptomator
+        url: https://cryptomator.org/
+        why: Encrypts files locally before uploading anywhere
+      - insteadOf: Manual cloud uploads
+        try: rclone
+        url: https://rclone.org/
+        why: Scriptable sync/mount across 70+ storage providers
+      - insteadOf: Google Drive (self-hosted)
+        try: Nextcloud
+        url: https://nextcloud.com/
+        why: Full personal cloud for files, contacts, and calendars
+      - insteadOf: Google Photos
+        try: Immich
+        url: https://immich.app/
+        why: Fast, self-hosted photo & video timeline backup
+
+  - title: Windows Built-In Replacements
+    rows:
+      - insteadOf: File Explorer ZIP tool
+        try: 7-Zip
+        url: https://www.7-zip.org/
+        why: Faster, handles .7z, .tar, .rar, and encrypted archives
+      - insteadOf: Microsoft Edge PDF viewer
+        try: SumatraPDF
+        url: https://www.sumatrapdfreader.org/
+        why: Launches instantly with tiny memory footprint
+      - insteadOf: Windows Media Player
+        try: mpv
+        url: https://mpv.io/
+        why: Plays almost any codec with zero bloat
+      - insteadOf: Snipping Tool
+        try: ShareX
+        url: https://getsharex.com/
+        why: Full capture, annotation, and automation
+      - insteadOf: Basic Clipboard (Win+V)
+        try: CopyQ
+        url: https://hluk.github.io/CopyQ/
+        why: Searchable, scriptable local clipboard history
+      - insteadOf: Disk Cleanup guesswork
+        try: WinDirStat
+        url: https://windirstat.net/
+        why: Visual map of exactly what eats your storage
+
+  - title: Ad-Free Android Basics
+    rows:
+      - insteadOf: Default app store clutter
+        try: Droid-ify
+        url: https://github.com/Droid-ify/client
+        extra:
+          - name: Obtainium
+            url: https://github.com/ImranR98/Obtainium
+        why: Direct FOSS installs and GitHub release updates
+      - insteadOf: Ad-filled file managers
+        try: Material Files
+        url: https://github.com/zhanghai/MaterialFiles
+        why: Clean, fast, open-source file management
+      - insteadOf: Streaming ads
+        try: NewPipe
+        url: https://newpipe.net/
+        extra:
+          - name: AntennaPod
+            url: https://antennapod.org/
+        why: Lightweight, ad-free video and podcast playback
+      - insteadOf: Cloud-only music players
+        try: Musicolet
+        url: https://krosbits.in/musicolet/
+        why: Zero ads, offline-only, multiple queues
+      - insteadOf: System trackers / spam DNS
+        try: RethinkDNS
+        url: https://rethinkdns.com/
+        why: DNS blocker & firewall without root
+      - insteadOf: Google Authenticator
+        try: Aegis Authenticator
+        url: https://getaegis.app/
+        why: Encrypted offline 2FA with portable backups

@@ -1,0 +1,258 @@
+---
+import { Image } from 'astro:assets';
+import DraftContentNotice from 'virtual:starlight/components/DraftContentNotice';
+import { LinkButton } from '@astrojs/starlight/components';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, image, actions = [] } = data.hero || {};
+
+const imageAttrs = {
+  loading: 'eager' as const,
+  decoding: 'async' as const,
+  width: 400,
+  height: 400,
+  alt: image?.alt || '',
+};
+
+let darkImage: ImageMetadata | undefined;
+let lightImage: ImageMetadata | undefined;
+let rawHtml: string | undefined;
+if (image) {
+  if ('file' in image) {
+    darkImage = image.file;
+  } else if ('dark' in image) {
+    darkImage = image.dark;
+    lightImage = image.light;
+  } else {
+    rawHtml = image.html;
+  }
+}
+
+const hasImage = Boolean(darkImage || lightImage || rawHtml);
+---
+
+<div class:list={['hero', 'ipkb-hero', { 'no-image': !hasImage }]}>
+  <div class="ipkb-hero-texture" aria-hidden="true"></div>
+  <div class="ipkb-hero-glow" aria-hidden="true"></div>
+
+  {darkImage && (
+    <Image
+      src={darkImage}
+      fetchpriority={lightImage ? undefined : 'high'}
+      {...imageAttrs}
+      class:list={{ 'light:sl-hidden': Boolean(lightImage) }}
+    />
+  )}
+  {lightImage && <Image src={lightImage} {...imageAttrs} class="dark:sl-hidden" />}
+  {rawHtml && <div class="hero-html sl-flex" set:html={rawHtml} />}
+
+  <div class="sl-flex stack">
+    <div class="sl-flex copy">
+      <div class="ipkb-eyebrow">
+        <span class="ipkb-eyebrow-dot" aria-hidden="true"></span>
+        <span>v0.1.0 &middot; Open Source</span>
+      </div>
+      <h1 id="_top" data-page-title set:html={title} />
+      {data.draft && <DraftContentNotice />}
+      {tagline && <div class="tagline" set:html={tagline} />}
+    </div>
+    {actions.length > 0 && (
+      <div class="sl-flex actions">
+        {actions.map(
+          ({
+            attrs: { class: className, ...attrs } = {},
+            icon,
+            link: href,
+            text,
+            variant,
+          }) => (
+            <LinkButton {href} {variant} icon={icon?.name} class:list={[className]} {...attrs}>
+              {text}
+              {icon?.html && <Fragment set:html={icon.html} />}
+            </LinkButton>
+          )
+        )}
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  @layer starlight.core {
+    .ipkb-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 100%;
+      align-items: center;
+      gap: 1rem;
+      padding-block: clamp(1.5rem, 3.5vh, 2.5rem) clamp(1.25rem, 2.5vh, 1.75rem);
+      isolation: isolate;
+    }
+
+    /* Subtle monochrome dot grid faded smoothly toward edges */
+    .ipkb-hero-texture {
+      position: absolute;
+      inset: -1.5rem -1rem -1rem;
+      z-index: -2;
+      pointer-events: none;
+      background-image: radial-gradient(
+        circle,
+        rgba(156, 163, 175, 0.22) 1px,
+        transparent 1px
+      );
+      background-size: 22px 22px;
+      mask-image: radial-gradient(ellipse 75% 75% at 32% 45%, #000 0%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 32% 45%, #000 0%, transparent 78%);
+    }
+
+    :global(:root[data-theme='light']) .ipkb-hero-texture {
+      background-image: radial-gradient(
+        circle,
+        rgba(17, 17, 17, 0.11) 1px,
+        transparent 1px
+      );
+    }
+
+    /* Soft radial glow synced automatically to the active theme + accent color */
+    .ipkb-hero-glow {
+      position: absolute;
+      top: -3rem;
+      left: -3.5rem;
+      width: min(46rem, 110%);
+      height: 20rem;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 58% 58% at 32% 42%,
+        color-mix(in srgb, var(--sl-color-accent) 20%, transparent),
+        transparent 72%
+      );
+      filter: blur(22px);
+      transition: background 0.2s ease;
+    }
+
+    :global(:root[data-theme='light']) .ipkb-hero-glow {
+      background: radial-gradient(
+        ellipse 58% 58% at 32% 42%,
+        color-mix(in srgb, var(--sl-color-accent) 13%, transparent),
+        transparent 72%
+      );
+    }
+
+    :global(:root[data-mode='amoled']) .ipkb-hero-glow {
+      background: radial-gradient(
+        ellipse 58% 58% at 32% 42%,
+        color-mix(in srgb, var(--sl-color-accent) 24%, transparent),
+        transparent 72%
+      );
+    }
+
+    .ipkb-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--sl-color-gray-5);
+      background-color: var(--sl-color-gray-6);
+      font-family: var(--sl-font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--sl-color-gray-3);
+      line-height: 1.2;
+    }
+
+    :global(:root[data-theme='light']) .ipkb-eyebrow {
+      color: var(--sl-color-gray-2);
+    }
+
+    .ipkb-eyebrow-dot {
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 999px;
+      background-color: var(--sl-color-accent);
+      flex-shrink: 0;
+    }
+
+    .hero > img,
+    .hero > .hero-html {
+      object-fit: contain;
+      width: min(70%, 20rem);
+      height: auto;
+      margin-inline: auto;
+    }
+
+    .stack {
+      flex-direction: column;
+      gap: 1.25rem;
+      text-align: center;
+    }
+
+    .copy {
+      flex-direction: column;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .copy > * {
+      max-width: 58ch;
+    }
+
+    h1 {
+      font-size: clamp(var(--sl-text-3xl), calc(0.5rem + 4vw), 3.35rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--sl-color-gray-1);
+      margin: 0;
+    }
+
+    .tagline {
+      font-size: clamp(var(--sl-text-base), calc(0.15rem + 1.25vw), var(--sl-text-lg));
+      color: var(--sl-color-gray-3);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    :global(:root[data-theme='light']) .tagline {
+      color: var(--sl-color-gray-2);
+    }
+
+    .actions {
+      gap: 0.75rem 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @media (min-width: 50rem) {
+      .ipkb-hero {
+        grid-template-columns: 7fr 4fr;
+        gap: 3%;
+        padding-block: clamp(1.75rem, 4vh, 2.75rem) clamp(1rem, 2vh, 1.5rem);
+      }
+
+      .ipkb-hero.no-image {
+        grid-template-columns: 1fr;
+      }
+
+      .hero > img,
+      .hero > .hero-html {
+        order: 2;
+        width: min(100%, 25rem);
+      }
+
+      .stack {
+        text-align: start;
+      }
+
+      .copy {
+        align-items: flex-start;
+      }
+
+      .actions {
+        justify-content: flex-start;
+      }
+    }
+  }
+</style>

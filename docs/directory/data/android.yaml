@@ -1,0 +1,152 @@
+# IPKB.in Directory — Android Apps
+# Add entries under the right group using:
+#   - name: Tool Name
+#     url: https://official-link.com
+#     description: One concise, neutral sentence explaining what it does.
+#     tags: [FOSS, Offline-First, No Ads, Android]
+
+kind: tools
+order: 1
+groups:
+  - title: Privacy, Files & Sync
+    note: Looking for Bitwarden, Aegis Authenticator, or Syncthing? Their primary home is Cloud & Encryption (/directory/cloud-encryption/) to avoid duplicate entries.
+    entries:
+      - name: RethinkDNS
+        url: https://rethinkdns.com/
+        description: Open-source DNS resolver, firewall, and traffic monitor with zero root required.
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Material Files
+        url: https://github.com/zhanghai/MaterialFiles
+        description: Lightweight, open-source Material Design file manager supporting SFTP, SMB, and root.
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Round Sync / RSAF
+        url: https://github.com/newhinton/Round-Sync
+        description: rclone-powered Android file manager and cloud mount client.
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+
+  - title: Media & Reading
+    entries:
+      - name: NewPipe
+        url: https://newpipe.net/
+        description: Lightweight, ad-free YouTube and media frontend with background playback.
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: AntennaPod
+        url: https://antennapod.org/
+        description: Clean, open-source podcast player and subscription manager.
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Musicolet
+        url: https://krosbits.in/musicolet/
+        description: Offline-only music player with zero ads, zero internet permission, and multiple queues.
+        platforms: [Android]
+        license: Freeware
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Librera Reader
+        url: https://librera.mobi/
+        description: Open-source e-book and PDF reader supporting EPUB, MOBI, PDF, and DjVu.
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+
+  - title: Productivity & Utilities
+    entries:
+      - name: Money Manager
+        url: /apps/money-manager/
+        description: 100% local-first, offline personal finance manager for Android (v1.3.0, built for ₹, EMIs, SIPs, FDs, EPF).
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: HeliBoard
+        url: https://github.com/Helium314/HeliBoard
+        description: Privacy-conscious, offline-first open-source keyboard.
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: OSS Document Scanner
+        url: https://github.com/Akylas/OSS-DocumentScanner
+        description: Open-source document scanner with on-device PDF export.
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+
+  - title: App Stores & Package Tools
+    entries:
+      - name: Droid-ify
+        url: https://github.com/Droid-ify/client
+        description: Fast, modern F-Droid client with Material UI and IzzyOnDroid support.
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Online Only
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: F-Droid
+        url: https://f-droid.org/
+        description: Official community repository for verified free and open-source Android apps.
+        platforms: [Android, Web]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Online Only
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Obtainium
+        url: https://github.com/ImranR98/Obtainium
+        description: Track and install app updates directly from GitHub, GitLab, and official release pages.
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Online Only
+        cost: Free (₹0)
+        verified: 2026-12-30

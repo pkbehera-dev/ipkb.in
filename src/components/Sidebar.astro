@@ -1,0 +1,140 @@
+---
+import { getCollection } from 'astro:content';
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+
+const pathname = Astro.url.pathname;
+const normalizedPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+
+const activeSection = normalizedPath.startsWith('/directory/')
+  ? 'directory'
+  : normalizedPath.startsWith('/guides/')
+    ? 'guides'
+    : null;
+
+const sectionTitle =
+  activeSection === 'directory'
+    ? 'Directory'
+    : activeSection === 'guides'
+      ? 'Guides'
+      : '';
+
+const docs = activeSection ? await getCollection('docs') : [];
+
+const getCleanId = (id: string) => id.replace(/\/index$/, '').replace(/\/$/, '');
+
+const items = activeSection
+  ? docs
+      .filter((d) => {
+        if (!d.id.startsWith(`${activeSection}/`)) return false;
+        if (d.id === `${activeSection}/index` || d.id === activeSection) return false;
+        // Auto-detect: show top-level categories/formats (2 segments) in the sidebar
+        return getCleanId(d.id).split('/').length === 2;
+      })
+      .sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99))
+      .map((entry) => {
+        const slug = getCleanId(entry.id);
+        const href = `/${slug}/`;
+        const isCurrent =
+          normalizedPath === href || normalizedPath.startsWith(`${href}`);
+        return {
+          label: entry.data.sidebar?.label ?? entry.data.title,
+          href,
+          isCurrent,
+        };
+      })
+  : [];
+---
+
+{activeSection && (
+  <nav class="ipkb-sidebar" aria-label={`${sectionTitle} categories`}>
+    <a
+      class:list={['ipkb-sidebar-heading', { 'is-current': normalizedPath === `/${activeSection}/` }]}
+      href={`/${activeSection}/`}
+    >
+      {sectionTitle}
+    </a>
+
+    <ul class="ipkb-sidebar-list">
+      {items.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={['ipkb-sidebar-link', { 'is-current': item.isCurrent }]}
+            aria-current={item.isCurrent ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<div class="md:sl-hidden">
+  <MobileMenuFooter />
+</div>
+
+<style>
+  @layer starlight.core {
+    .ipkb-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .ipkb-sidebar-heading {
+      font-family: var(--sl-font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sl-color-gray-3);
+      text-decoration: none;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.375rem;
+      transition: color 0.15s ease;
+    }
+
+    .ipkb-sidebar-heading:hover,
+    .ipkb-sidebar-heading.is-current {
+      color: var(--sl-color-text-accent);
+    }
+
+    .ipkb-sidebar-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .ipkb-sidebar-link {
+      display: block;
+      padding: 0.4rem 0.65rem;
+      border-radius: 0.4rem;
+      font-size: var(--sl-text-sm);
+      color: var(--sl-color-gray-3);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    :global(:root[data-theme='light']) .ipkb-sidebar-link {
+      color: var(--sl-color-gray-2);
+    }
+
+    .ipkb-sidebar-link:hover,
+    .ipkb-sidebar-link:focus-visible {
+      color: var(--sl-color-gray-1);
+      background-color: var(--sl-color-gray-6);
+    }
+
+    .ipkb-sidebar-link.is-current {
+      color: var(--sl-color-text-accent);
+      background-color: var(--sl-color-accent-low);
+      border-left-color: var(--sl-color-accent);
+      font-weight: 600;
+    }
+  }
+</style>

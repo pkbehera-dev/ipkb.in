@@ -1,0 +1,114 @@
+# IPKB.in Directory — Cloud & Encryption
+# Primary home for cross-platform sync, encryption, password managers, and 2FA vaults.
+
+kind: tools
+order: 3
+groups:
+  - title: Cloud Sync & Mount
+    entries:
+      - name: rclone
+        url: https://rclone.org/
+        description: Command-line (and optional Web UI) sync, mount, and encryption engine for 70+ cloud providers and S3/B2 storage.
+        platforms: [CLI / Termux, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Syncthing
+        url: https://syncthing.net/
+        description: Continuous, encrypted peer-to-peer file sync across phones, laptops, and servers.
+        platforms: [Android, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Restic
+        url: https://restic.net/
+        description: Fast, encrypted, deduplicated backup program for local disks and cloud buckets.
+        platforms: [CLI / Termux, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+
+  - title: Encryption & Vaults
+    entries:
+      - name: Cryptomator
+        url: https://cryptomator.org/
+        description: Transparent client-side encryption for files stored on Google Drive, Dropbox, OneDrive, or local folders.
+        platforms: [Windows, Linux, macOS, Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: KeePassXC
+        url: https://keepassxc.org/
+        description: Offline, local-first password manager using open .kdbx encrypted vaults.
+        platforms: [Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Bitwarden
+        url: https://bitwarden.com/
+        description: Open-source password manager with self-hosting support (Vaultwarden compatible).
+        platforms: [Android, Windows, Linux, macOS, Web]
+        license: Freemium
+        ads: Ad-Free
+        account: Required
+        offline: Partial
+        cost: Free Tier + Paid
+        verified: 2026-12-30
+      - name: Aegis Authenticator
+        url: https://getaegis.app/
+        description: Open-source Android 2FA vault with encrypted JSON exports.
+        platforms: [Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+
+  - title: Self-Hosted Storage
+    entries:
+      - name: Nextcloud
+        url: https://nextcloud.com/
+        description: Self-hosted personal cloud platform for files, contacts, calendars, and notes.
+        platforms: [Web, Android, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: Required
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Immich
+        url: https://immich.app/
+        description: Fast, self-hosted photo and video backup solution designed as a Google Photos alternative.
+        platforms: [Web, Android]
+        license: Open Source
+        ads: Ad-Free
+        account: Required
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: FileBrowser
+        url: https://filebrowser.org/
+        description: Lightweight single-binary web file manager for home servers and VPS storage.
+        platforms: [Web, Linux]
+        license: Open Source
+        ads: Ad-Free
+        account: Required
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30

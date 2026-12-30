@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import { Icon } from '@astrojs/starlight/components';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+
+const [docs, datasets] = await Promise.all([
+  getCollection('docs'),
+  getCollection('directoryData'),
+]);
+
+const datasetMap = new Map(datasets.map((d) => [d.id, d.data]));
+
+const ICON_MAP: Record<string, StarlightIcon> = {
+  'directory/android': 'mobile-android',
+  'directory/desktop': 'laptop',
+  'directory/cloud-encryption': 'padlock',
+  'directory/cli-termux': 'seti:shell',
+  'directory/web-dev': 'window',
+  'directory/alternatives': 'random',
+};
+
+const dirEntries = docs
+  .filter((d) => d.id.startsWith('directory/') && d.id !== 'directory' && d.id !== 'directory/index')
+  .sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99))
+  .map((entry) => {
+    const slug = entry.id.replace(/\/$/, '');
+    const dataKey = slug.replace(/^directory\//, '');
+    const yamlData = datasetMap.get(dataKey);
+    const groupCount = yamlData ? yamlData.groups.length : 0;
+    const isAlt = yamlData?.kind === 'alternatives';
+    const itemCount = yamlData
+      ? yamlData.groups.reduce(
+          (sum, g) => sum + ('entries' in g ? g.entries.length : g.rows.length),
+          0
+        )
+      : 0;
+
+    const pill = isAlt
+      ? `${groupCount} ${groupCount === 1 ? 'hub' : 'hubs'}`
+      : `${itemCount} ${itemCount === 1 ? 'tool' : 'tools'}`;
+
+    return {
+      id: slug,
+      href: `/${slug}/`,
+      title: entry.data.title,
+      description: entry.data.description ?? '',
+      icon: ICON_MAP[slug] ?? 'list-format',
+      pill,
+    };
+  });
+---
+
+<nav class="ipkb-dir-filters" aria-label="Jump to directory category">
+  <a class="ipkb-filter-pill is-active" href="/directory/">All</a>
+  {
+    dirEntries.map((entry) => (
+      <a class="ipkb-filter-pill" href={entry.href}>
+        {entry.title}
+      </a>
+    ))
+  }
+</nav>
+
+<div class="ipkb-dir-grid">
+  {
+    dirEntries.map((entry) => (
+      <a class="ipkb-home-card" href={entry.href}>
+        <div class="ipkb-home-card-top">
+          <div class="ipkb-home-card-title">
+            <span class="ipkb-home-icon-badge" aria-hidden="true">
+              <Icon name={entry.icon} class="ipkb-home-card-icon" size="1rem" />
+            </span>
+            <span>{entry.title}</span>
+          </div>
+          <span class="ipkb-home-pill">{entry.pill}</span>
+        </div>
+        <p>{entry.description}</p>
+      </a>
+    ))
+  }
+</div>

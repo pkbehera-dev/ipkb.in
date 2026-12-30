@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+
+const docs = await getCollection('docs');
+
+const apps = docs
+  .filter((d) => d.id.startsWith('apps/') && d.id !== 'apps' && d.id !== 'apps/index')
+  .sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99))
+  .map((entry) => ({
+    href: `/${entry.id.replace(/\/$/, '')}/`,
+    title: entry.data.title,
+    description: entry.data.description ?? '',
+    version: entry.data.version ?? entry.data.status ?? 'Active',
+    platform: entry.data.platform,
+    license: entry.data.license,
+    tags: entry.data.tags ?? [],
+  }));
+---
+
+<div class="ipkb-entry-list not-content">
+  {apps.map((app) => (
+    <a class="ipkb-entry-card" href={app.href}>
+      <div class="ipkb-entry-head">
+        <strong>{app.title}</strong>
+        <span class="ipkb-item-tag">{app.version}</span>
+      </div>
+      <p>{app.description}</p>
+      <div class="ipkb-tag-row">
+        {app.platform && <span class="ipkb-item-tag">{app.platform}</span>}
+        {app.license && <span class="ipkb-item-tag">{app.license}</span>}
+        {app.tags
+          .filter(
+            (t) =>
+              t.toLowerCase() !== app.platform?.toLowerCase() &&
+              t.toLowerCase() !== app.license?.toLowerCase()
+          )
+          .map((tag) => (
+            <span class="ipkb-item-tag">{tag}</span>
+          ))}
+      </div>
+    </a>
+  ))}
+</div>

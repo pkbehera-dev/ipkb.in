@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import { Icon } from '@astrojs/starlight/components';
+
+const [docs, directoryDatasets] = await Promise.all([
+  getCollection('docs'),
+  getCollection('directoryData'),
+]);
+
+const getCleanId = (id: string) => id.replace(/\/index$/, '').replace(/\/$/, '');
+
+const startEntry = docs.find((d) => d.id === 'start' || d.id === 'start/index');
+const startSections = (startEntry?.body?.match(/^##\s+/gm) ?? []).length;
+
+const totalTools = directoryDatasets.reduce((sum, ds) => {
+  if (ds.data.kind !== 'tools') return sum;
+  return sum + ds.data.groups.reduce((gSum, g) => gSum + g.entries.length, 0);
+}, 0);
+
+const guideFormatCount = docs.filter((d) => {
+  if (!d.id.startsWith('guides/')) return false;
+  if (d.id === 'guides' || d.id === 'guides/index') return false;
+  return getCleanId(d.id).split('/').length === 2;
+}).length;
+
+const guidesCount = docs.filter((d) => {
+  if (!d.id.startsWith('guides/')) return false;
+  if (d.id === 'guides' || d.id === 'guides/index') return false;
+  return getCleanId(d.id).split('/').length >= 3;
+}).length;
+
+const appsCount = docs.filter(
+  (d) => d.id.startsWith('apps/') && d.id !== 'apps' && d.id !== 'apps/index'
+).length;
+
+const plural = (n: number, singular: string, pluralWord: string) =>
+  `${n} ${n === 1 ? singular : pluralWord}`;
+
+const cards = [
+  {
+    href: '/start/',
+    icon: 'approve-check-circle' as const,
+    title: 'Start',
+    pill: plural(startSections || 1, 'section', 'sections'),
+    description:
+      'Safe browsing basics, how to check downloads (SHA-256), and what our badges mean.',
+  },
+  {
+    href: '/directory/',
+    icon: 'list-format' as const,
+    title: 'Directory',
+    pill: plural(totalTools, 'tool', 'tools'),
+    description:
+      'Free, open-source & privacy-friendly picks for Android, desktop, cloud, CLI, and web.',
+  },
+  {
+    href: '/guides/',
+    icon: 'open-book' as const,
+    title: 'Guides',
+    pill:
+      guidesCount > 0
+        ? plural(guidesCount, 'guide', 'guides')
+        : plural(guideFormatCount, 'format', 'formats'),
+    description:
+      'Practical playbooks, step-by-step tutorials, quick checklists, and copy-paste reference docs.',
+  },
+  {
+    href: '/apps/',
+    icon: 'rocket' as const,
+    title: 'Apps',
+    pill: plural(appsCount, 'app', 'apps'),
+    description:
+      'Independent apps built here (like Money Manager) with downloads, checksums, and docs.',
+  },
+];
+---
+
+<div class="ipkb-home-grid not-content">
+  {
+    cards.map((card) => (
+      <a class="ipkb-home-card" href={card.href}>
+        <div class="ipkb-home-card-top">
+          <div class="ipkb-home-card-title">
+            <span class="ipkb-home-icon-badge" aria-hidden="true">
+              <Icon name={card.icon} class="ipkb-home-card-icon" size="1rem" />
+            </span>
+            <span>{card.title}</span>
+          </div>
+          <div class="ipkb-home-card-meta">
+            <span class="ipkb-home-pill">{card.pill}</span>
+            <Icon name="right-arrow" class="ipkb-home-card-arrow" size="0.95rem" />
+          </div>
+        </div>
+        <p>{card.description}</p>
+      </a>
+    ))
+  }
+</div>

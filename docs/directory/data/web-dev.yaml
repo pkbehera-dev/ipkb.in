@@ -1,0 +1,144 @@
+# IPKB.in Directory — Web & Dev Tools
+# No-account browser tools, privacy email/chat, search engines, and free learning hubs.
+
+kind: tools
+order: 5
+groups:
+  - title: No-Account Web Tools
+    entries:
+      - name: CyberChef
+        url: https://gchq.github.io/CyberChef/
+        description: Client-side data workbench for hashing (SHA-256), Base64, encoding, regex, and inspection.
+        platforms: [Web]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Squoosh
+        url: https://squoosh.app/
+        description: Browser-based image compression and format conversion with zero server uploads.
+        platforms: [Web]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Excalidraw
+        url: https://excalidraw.com/
+        description: Open-source whiteboard for clean architecture diagrams and sketches.
+        platforms: [Web]
+        license: Open Source
+        ads: Ad-Free
+        account: Optional
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Transform.tools
+        url: https://transform.tools/
+        description: Instant converters for JSON, YAML, TypeScript, SVG, and GraphQL.
+        platforms: [Web]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Regex101
+        url: https://regex101.com/
+        description: Fast interactive regular expression tester and debugger.
+        platforms: [Web]
+        license: Freeware
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+
+  - title: Email & Communication
+    entries:
+      - name: Thunderbird
+        url: https://www.thunderbird.net/
+        description: Mature, open-source desktop & Android email, calendar, and RSS client.
+        platforms: [Windows, Linux, macOS, Android]
+        license: Open Source
+        ads: Ad-Free
+        account: Required
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Signal
+        url: https://signal.org/
+        description: End-to-end encrypted, open-source messaging and voice/video calling.
+        platforms: [Android, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: Required
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Proton Mail
+        url: https://proton.me/mail
+        description: Privacy-focused encrypted email with free tier.
+        platforms: [Web, Android, Windows, Linux, macOS]
+        license: Freemium
+        ads: Ad-Free
+        account: Required
+        offline: Partial
+        cost: Free Tier + Paid
+        verified: 2026-12-30
+
+  - title: Search, Knowledge & Learning
+    entries:
+      - name: SearXNG
+        url: https://docs.searxng.org/
+        description: Free, open-source, self-hostable metasearch engine with zero tracking.
+        platforms: [Web]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Online Only
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: MDN Web Docs
+        url: https://developer.mozilla.org/
+        description: Authoritative, free documentation for HTML, CSS, JavaScript, and Web APIs.
+        platforms: [Web]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Online Only
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: The Odin Project
+        url: https://www.theodinproject.com/
+        description: Free, open-source full-stack web development curriculum.
+        platforms: [Web]
+        license: Open Source
+        ads: Ad-Free
+        account: Optional
+        offline: Online Only
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: MIT OpenCourseWare
+        url: https://ocw.mit.edu/
+        description: Free university lecture notes, problem sets, and exams.
+        platforms: [Web]
+        license: Freeware
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Pro Git Book
+        url: https://git-scm.com/book/en/v2
+        description: Complete free book covering Git from fundamentals to internals.
+        platforms: [Web]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30

@@ -1,0 +1,177 @@
+# IPKB.in Directory — Windows & Desktop
+# Keep descriptions concise, neutral, and SFW. Official links only.
+
+kind: tools
+order: 2
+groups:
+  - title: System & Maintenance
+    entries:
+      - name: 7-Zip
+        url: https://www.7-zip.org/
+        description: Fast, lightweight open-source archive manager supporting .7z, .zip, .tar, and .rar extraction.
+        platforms: [Windows]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: PowerToys
+        url: https://github.com/microsoft/PowerToys
+        description: Official open-source Windows utilities (FancyZones, PowerRename, Color Picker, Quick Accent).
+        platforms: [Windows]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: WinDirStat
+        url: https://windirstat.net/
+        description: Open-source disk usage analyzer and cleanup viewer for Windows.
+        platforms: [Windows]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: ShareX
+        url: https://getsharex.com/
+        description: Ad-free screenshot, screen capture, and workflow utility for Windows.
+        platforms: [Windows]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: CopyQ
+        url: https://hluk.github.io/CopyQ/
+        description: Cross-platform, searchable clipboard manager with scripting support.
+        platforms: [Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+
+  - title: Browsers & Extensions
+    entries:
+      - name: Firefox
+        url: https://www.mozilla.org/firefox/
+        description: Independent, open-source browser with strong privacy controls.
+        platforms: [Windows, Linux, macOS, Android]
+        license: Open Source
+        ads: Ad-Free
+        account: Optional
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: LibreWolf
+        url: https://librewolf.net/
+        description: Privacy-hardened Firefox fork with zero telemetry and uBlock Origin preinstalled.
+        platforms: [Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: uBlock Origin
+        url: https://ublockorigin.com/
+        description: Efficient, open-source content blocker for browsers.
+        platforms: [Windows, Linux, macOS, Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+
+  - title: Document & PDF Tools
+    entries:
+      - name: LibreOffice
+        url: https://www.libreoffice.org/
+        description: Complete offline-first open-source office suite (Writer, Calc, Impress).
+        platforms: [Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: SumatraPDF
+        url: https://www.sumatrapdfreader.org/
+        description: Instant-opening, lightweight PDF, EPUB, and comic reader for Windows.
+        platforms: [Windows]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: PDFsam Basic
+        url: https://pdfsam.org/
+        description: Split, merge, rotate, and extract PDF pages locally without uploading files.
+        platforms: [Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+
+  - title: Media & Creation
+    entries:
+      - name: mpv
+        url: https://mpv.io/
+        description: Minimalist, scriptable open-source media player for Windows and Linux.
+        platforms: [Windows, Linux, macOS, CLI / Termux]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: HandBrake
+        url: https://handbrake.fr/
+        description: Open-source video transcoder and compressor.
+        platforms: [Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: OBS Studio
+        url: https://obsproject.com/
+        description: Industry-standard open-source screen recording and streaming software.
+        platforms: [Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: GIMP
+        url: https://www.gimp.org/
+        description: Capable open-source raster image editor.
+        platforms: [Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Inkscape
+        url: https://inkscape.org/
+        description: Open-source vector graphics editor for SVG logos and illustrations.
+        platforms: [Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30

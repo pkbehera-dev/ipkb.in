@@ -1,0 +1,97 @@
+name: CI & PR Safeguards
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build (Zod + Astro)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site & run Zod validation
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: npm run build
+
+  pr-scope:
+    name: pr-scope & image check
+    if: github.event_name == 'pull_request' && github.actor != 'pkbehera-dev'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Enforce allowed contributor paths
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          CHANGED=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+          echo "Changed files:"
+          echo "$CHANGED"
+
+          BAD=""
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            case "$file" in
+              docs/directory/data/*.yaml) ;;
+              docs/guides/*/*.md) ;;
+              public/images/guides/*) ;;
+              *) BAD="$BAD\n  - $file" ;;
+            esac
+          done <<< "$CHANGED"
+
+          if [ -n "$BAD" ]; then
+            echo "::error::PR modifies files outside allowed contributor paths."
+            printf "Disallowed files:%b\n" "$BAD"
+            echo "Allowed paths: docs/directory/data/*.yaml, docs/guides/<format>/<slug>.md, public/images/guides/**"
+            exit 1
+          fi
+          echo "All changed files are within allowed contributor paths."
+
+      - name: Validate guide images (format & <= 300 KB)
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          IMAGES=$(git diff --name-only --diff-filter=AM "$BASE_SHA" "$HEAD_SHA" | grep '^public/images/guides/' || true)
+          [ -z "$IMAGES" ] && echo "No guide images changed." && exit 0
+
+          MAX_BYTES=307200
+          FAIL=0
+          while IFS= read -r img; do
+            [ -z "$img" ] && continue
+            case "$img" in
+              *.webp|*.png|*.svg) ;;
+              *)
+                echo "::error::Unsupported image format: $img (allowed: .webp, .png, .svg)"
+                FAIL=1
+                continue
+                ;;
+            esac
+            SIZE=$(wc -c < "$img")
+            if [ "$SIZE" -gt "$MAX_BYTES" ]; then
+              echo "::error::Image too large: $img ($SIZE bytes; max 307200 bytes / 300 KB)"
+              FAIL=1
+            fi
+          done <<< "$IMAGES"
+
+          exit $FAIL

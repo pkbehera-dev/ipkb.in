@@ -1,0 +1,187 @@
+# IPKB.in Directory — CLI & Termux
+# Fast, scriptable command-line tools for Termux (Android), Linux, and Windows.
+
+kind: tools
+order: 4
+groups:
+  - title: Termux Essentials
+    entries:
+      - name: Termux
+        url: https://termux.dev/
+        description: Terminal emulator and Linux environment for Android (install from F-Droid or GitHub, not Play Store).
+        platforms: [CLI / Termux, Android]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: yt-dlp
+        url: https://github.com/yt-dlp/yt-dlp
+        description: Feature-rich command-line media downloader supporting thousands of sites.
+        platforms: [CLI / Termux, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Online Only
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: FFmpeg
+        url: https://ffmpeg.org/
+        description: Swiss-army knife for audio/video conversion, trimming, and muxing.
+        platforms: [CLI / Termux, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Zsh
+        url: https://www.zsh.org/
+        description: Powerful interactive shell with smart completion and scripting features.
+        platforms: [CLI / Termux, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+
+  - title: Code & Git
+    entries:
+      - name: VSCodium
+        url: https://vscodium.com/
+        description: Community-built, telemetry-free binaries of VS Code.
+        platforms: [Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Git
+        url: https://git-scm.com/
+        description: Distributed version control system.
+        platforms: [CLI / Termux, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: ripgrep
+        url: https://github.com/BurntSushi/ripgrep
+        description: Ultra-fast recursive text search honoring .gitignore.
+        platforms: [CLI / Termux, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: fd
+        url: https://github.com/sharkdp/fd
+        description: Simple, fast, user-friendly alternative to find.
+        platforms: [CLI / Termux, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: LazyGit
+        url: https://github.com/jesseduffield/lazygit
+        description: Clean terminal UI for staging, diffing, rebasing, and managing Git repos.
+        platforms: [CLI / Termux, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+
+  - title: Static Web & Hosting
+    entries:
+      - name: Astro
+        url: https://astro.build/
+        description: Content-first static site generator with island architecture (what powers IPKB.in).
+        platforms: [Web, CLI / Termux]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Starlight
+        url: https://starlight.astro.build/
+        description: Lightweight documentation framework built on Astro with built-in Pagefind search.
+        platforms: [Web, CLI / Termux]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Pagefind
+        url: https://pagefind.app/
+        description: Fully static, client-side search library requiring zero backend servers.
+        platforms: [Web, CLI / Termux]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Offline-First
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: Cloudflare Pages
+        url: https://pages.cloudflare.com/
+        description: Fast global static site hosting with generous free tier and automatic Git builds.
+        platforms: [Web]
+        license: Freemium
+        ads: Ad-Free
+        account: Required
+        offline: Online Only
+        cost: Free Tier + Paid
+        verified: 2026-12-30
+
+  - title: Networking & Diagnostics
+    entries:
+      - name: OpenSSH
+        url: https://www.openssh.com/
+        description: Standard encrypted remote shell, file transfer, and tunneling suite.
+        platforms: [CLI / Termux, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: WireGuard
+        url: https://www.wireguard.com/
+        description: Fast, minimal, modern VPN protocol and client.
+        platforms: [Android, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: curl
+        url: https://curl.se/
+        description: Universal CLI client for inspecting HTTP endpoints, headers, and APIs.
+        platforms: [CLI / Termux, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Online Only
+        cost: Free (₹0)
+        verified: 2026-12-30
+      - name: nmap
+        url: https://nmap.org/
+        description: Network discovery and security auditing tool for your own networks.
+        platforms: [CLI / Termux, Windows, Linux, macOS]
+        license: Open Source
+        ads: Ad-Free
+        account: No Account
+        offline: Partial
+        cost: Free (₹0)
+        verified: 2026-12-30

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="7" fill="#0f1117"/>
+  <!-- Bold left page -->
+  <path d="M5 10L15 13V25L5 22V10Z" fill="#3b82f6"/>
+  <!-- Bold right page -->
+  <path d="M27 10L17 13V25L27 22V10Z" fill="#e6edf3"/>
+  <!-- Crisp accent diamond spark -->
+  <path d="M16 4.5L19.2 7.7L16 10.9L12.8 7.7L16 4.5Z" fill="#3b82f6"/>
+</svg>

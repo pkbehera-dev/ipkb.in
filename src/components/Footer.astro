@@ -1,0 +1,176 @@
+---
+import EditLink from 'virtual:starlight/components/EditLink';
+import LastUpdated from 'virtual:starlight/components/LastUpdated';
+import Pagination from 'virtual:starlight/components/Pagination';
+import config from 'virtual:starlight/user-config';
+
+const githubProfileUrl =
+  config.social?.find((item) => item.icon === 'github')?.href ??
+  'https://github.com/pkbehera-dev';
+
+const repoUrl = 'https://github.com/pkbehera-dev/ipkb.in';
+const offlineMirrorUrl = `${repoUrl}/archive/refs/heads/main.zip`;
+---
+
+<footer class="sl-flex ipkb-footer">
+  <div class="meta sl-flex">
+    <EditLink />
+    <LastUpdated />
+  </div>
+  <Pagination />
+
+  <div class="ipkb-footer-shell">
+    <div class="ipkb-footer-brand">
+      <p class="ipkb-footer-title">IPKB.in &mdash; It’s Pure Kit, Built Together</p>
+      <p class="ipkb-footer-copy">
+        Maintained by{' '}
+        <a href="https://pkbehera.in" target="_blank" rel="noopener noreferrer">
+          Pradyumna Behera
+        </a>
+        . Questions?{' '}
+        <a href="mailto:hello@ipkb.in?subject=IPKB%20Inquiry" class="ipkb-footer-mono">hello@ipkb.in</a>
+      </p>
+    </div>
+
+    <div class="ipkb-footer-cols">
+      <div class="ipkb-footer-col">
+        <span class="ipkb-footer-heading">Project</span>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/transparency/">Transparency &amp; Hosting</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="ipkb-footer-col">
+        <span class="ipkb-footer-heading">Open Source</span>
+        <ul>
+          <li>
+            <a href={offlineMirrorUrl} target="_blank" rel="noopener noreferrer">
+              Raw Markdown Mirror (.zip)
+            </a>
+          </li>
+          <li>
+            <a href="/about/#licenses" class="ipkb-footer-mono">
+              MIT &middot; CC BY-SA 4.0
+            </a>
+          </li>
+          <li>
+            <a href={githubProfileUrl} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @layer starlight.core {
+    .ipkb-footer {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .meta {
+      gap: 0.75rem 3rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+      font-size: var(--sl-text-sm);
+      color: var(--sl-color-gray-3);
+    }
+
+    .meta:empty {
+      display: none;
+    }
+
+    .meta > :global(p:only-child) {
+      margin-inline-start: auto;
+    }
+
+    .ipkb-footer-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem 2.5rem;
+      margin-top: 2rem;
+      padding: 1.75rem 0 0.75rem;
+      border-top: 1px solid var(--sl-color-gray-5);
+      font-size: var(--sl-text-sm);
+      color: var(--sl-color-gray-3);
+    }
+
+    @media (min-width: 44rem) {
+      .ipkb-footer-shell {
+        grid-template-columns: 1.25fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .ipkb-footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .ipkb-footer-title {
+      margin: 0;
+      font-weight: 600;
+      color: var(--sl-color-gray-1);
+      font-size: var(--sl-text-sm);
+    }
+
+    .ipkb-footer-copy {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .ipkb-footer-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 2rem;
+    }
+
+    .ipkb-footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .ipkb-footer-heading {
+      font-family: var(--sl-font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sl-color-gray-3);
+    }
+
+    .ipkb-footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .ipkb-footer-shell a {
+      color: var(--sl-color-gray-2);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .ipkb-footer-shell a:hover,
+    .ipkb-footer-shell a:focus-visible {
+      color: var(--sl-color-text-accent);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .ipkb-footer-mono {
+      font-family: var(--sl-font-mono);
+      font-size: var(--sl-text-xs);
+    }
+  }
+</style>
