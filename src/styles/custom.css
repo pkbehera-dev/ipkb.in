@@ -1079,3 +1079,191 @@ a.ipkb-entry-card:hover .ipkb-entry-head strong {
   background-color: var(--swatch-light);
   border-color: rgba(17, 17, 17, 0.14);
 }
+
+/* Mobile & Tablet Responsive System */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Responsive horizontal scrolling tables (never overflow mobile viewport) */
+.sl-markdown-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sl-markdown-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* MobileNav React island */
+.ipkb-mobile-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ipkb-mobile-nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border-radius: 0.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+  background-color: var(--sl-color-gray-6);
+  color: var(--sl-color-gray-1);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.ipkb-mobile-nav-trigger:hover,
+.ipkb-mobile-nav-trigger:focus-visible {
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-text-accent);
+  outline: none;
+}
+
+.ipkb-mobile-drawer {
+  position: fixed;
+  top: var(--sl-nav-height);
+  inset-inline: 0;
+  z-index: 55;
+  padding: 0.85rem 1rem 1.15rem;
+  border-bottom: 1px solid var(--sl-color-gray-5);
+  background-color: var(--sl-color-bg);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme='light'] .ipkb-mobile-drawer {
+  box-shadow: 0 12px 28px rgba(17, 17, 17, 0.08);
+}
+
+.ipkb-mobile-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+@media (max-width: 24rem) {
+  .ipkb-mobile-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ipkb-mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+  background-color: var(--sl-color-gray-6);
+  color: var(--sl-color-gray-1);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.ipkb-mobile-link:hover,
+.ipkb-mobile-link:focus-visible {
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-text-accent);
+}
+
+.ipkb-mobile-link.is-active {
+  border-color: var(--sl-color-accent);
+  background-color: var(--sl-color-accent-low);
+  color: var(--sl-color-text-accent);
+  font-weight: 600;
+}
+
+.ipkb-mobile-divider {
+  height: 1px;
+  margin: 0.7rem 0;
+  background-color: var(--sl-color-gray-5);
+}
+
+.ipkb-mobile-appearance {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ipkb-mobile-external {
+  justify-content: space-between;
+}
+
+/* Keep AppearanceToggle popover inside narrow phone screens */
+@media (max-width: 30rem) {
+  .ipkb-appearance-trigger {
+    height: 2.4rem;
+    padding: 0 0.65rem;
+  }
+
+  .ipkb-appearance-menu {
+    position: fixed;
+    top: calc(var(--sl-nav-height) + 0.5rem);
+    inset-inline-end: 0.75rem;
+    width: min(15.5rem, calc(100vw - 1.5rem));
+  }
+
+  .ipkb-recent-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .ipkb-home-card {
+    padding: 1rem 1.05rem;
+  }
+
+  .ipkb-dir-footer-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ipkb-footer-cols {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .ipkb-footer-col a {
+    display: inline-block;
+    padding-block: 0.2rem;
+  }
+}
+
+/* Compact tap target for mobile search icon */
+@media (max-width: 49.99rem) {
+  site-search button[data-open-modal] {
+    width: 2.4rem !important;
+    height: 2.4rem !important;
+    justify-content: center !important;
+    border: 1px solid var(--sl-color-gray-5) !important;
+    border-radius: 0.5rem !important;
+    background-color: var(--sl-color-gray-6) !important;
+    color: var(--sl-color-gray-1) !important;
+    padding: 0 !important;
+  }
+}
+
+/* Better filter-pill horizontal touch scroll on mobile */
+.ipkb-dir-filters {
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+
+.ipkb-filter-pill {
+  min-height: 2.15rem;
+  scroll-snap-align: start;
+}

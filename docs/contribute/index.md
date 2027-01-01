@@ -10,7 +10,7 @@ next: false
 
 **IPKB.in** grows through clean, simple Markdown contributions. You don't need local tooling — any text editor or GitHub's browser editor works.
 
-> **Contribution Scope Policy (Strict):** Pull requests are accepted **only** for files inside **`docs/directory/`**, **`docs/guides/`**, and **`public/images/guides/`**. PRs modifying any other part of the site — including components, layouts, styles, config, dependencies, `/start/`, `/apps/`, `/contribute/`, `/about/`, `/privacy/`, or `/transparency/` — will be **closed/rejected** without review.
+> **Contribution Scope Policy (Strict):** Pull requests are accepted **only** for files inside **`docs/directory/data/*.yaml`**, **`docs/guides/*/*.md`**, and **`public/images/guides/*`**. PRs modifying any other part of the site — including components, layouts, styles, config, dependencies, `/start/`, `/apps/`, `/contribute/`, `/changelog/`, `/about/`, `/privacy/`, or `/transparency/` — will be **closed/rejected** without review.
 
 ## Directory Rules
 
@@ -18,7 +18,7 @@ next: false
 
 Keep the directory easy to scan by sticking to **3 levels max**:
 
-- **Level 1 — Top Category (a page):** Broad domain shown on `/directory/` (e.g., `Android Apps`, `Windows & Desktop`, `Cloud & Encryption`, `CLI & Termux`, `Web & Dev Tools`, `FOSS Alternatives`).
+- **Level 1 — Top Category (a page):** Broad domain shown on `/directory/` (e.g., `Android Apps`, `Windows & Desktop`, `Cloud & Encryption`, `CLI & Termux`, `Web & Dev Tools`, `Alternatives`).
 - **Level 2 — Sub-Category (`##` heading):** Specific job or use case inside that page (e.g., `## Privacy & Security`, `## File Managers & Sync`, `## Media & Reading`).
 - **Level 3 — Tool Entry (single bullet item):** The actual app, CLI package, or web utility.
 
@@ -60,7 +60,7 @@ Directory listings are stored as **Zod-validated YAML files** inside **`docs/dir
 | `docs/directory/data/cloud-encryption.yaml` | Cloud & Encryption |
 | `docs/directory/data/cli-termux.yaml` | CLI & Termux |
 | `docs/directory/data/web-dev.yaml` | Web & Dev Tools |
-| `docs/directory/data/alternatives.yaml` | FOSS Alternatives (`insteadOf`, `try`, `url`, `why`) |
+| `docs/directory/data/alternatives.yaml` | Alternatives (`insteadOf`, `try`, `url`, `why`) |
 
 > Missing a required field (`name`, `url`, `description`, or `tags`) will fail the build with a clear Zod validation error before merging.
 

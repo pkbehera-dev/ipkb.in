@@ -2,12 +2,14 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
+import { limitChangelogIntegration } from './src/plugins/limit-changelog.mjs';
 
 export default defineConfig({
   site: 'https://ipkb.in',
   output: 'static',
   integrations: [
     react(),
+    limitChangelogIntegration(30),
     starlight({
       title: 'IPKB.in',
       description:

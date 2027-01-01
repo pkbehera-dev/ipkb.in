@@ -67,7 +67,7 @@ Apps listed under **[Apps](/apps/)** such as **[Money Manager](/apps/money-manag
 
 ## 6. Changes to This Policy
 
-Because IPKB.in is static and public on GitHub, every change to this policy is visible in Git history and reflected in the *Last updated* date at the top.
+Because IPKB.in is static and public on GitHub, every change to this policy is visible in Git history and reflected in the *Last updated* date at the top. Site-wide feature and infrastructure updates are summarized on the **[Changelog](/changelog/)**.
 
 ---
 

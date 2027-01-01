@@ -77,13 +77,13 @@ Every entry in the **[Directory](/directory/)** shows one calm, plain-text line 
 
 | Field | Allowed Values | Why It Matters |
 | :--- | :--- | :--- |
-| **Platform** | `Android`, `Windows`, `Linux`, `macOS`, `Web`, `CLI / Termux` | Shows which devices it runs on *(hidden when obvious on single-platform pages)* |
+| **Platform** | `Android`, `Windows`, `Linux`, `macOS`, `Web`, `CLI / Termux` | Shows which devices it runs on |
 | **License** | `Open Source`, `Source-Available`, `Freeware`, `Freemium` | Honest label so freeware is never mislabeled as open source |
 | **Ads** | `Ad-Free`, `Has Ads` | One of the top reasons people switch apps |
-| **Account** | `No Account`, `Optional`, `Required` | Tells you whether sign-up is needed |
-| **Offline** | `Offline-First`, `Partial`, `Online Only` | Shows if it works without internet |
+| **Account** | `No Account`, `Optional`, `Required` | Shown as `No Account`, `Account Optional`, or `Account Required` |
+| **Offline** | `Offline-First`, `Partial`, `Online Only` | Shown as `Offline-First`, `Partially Offline`, or `Online Only` |
 | **Cost** | `Free (₹0)`, `Free Tier + Paid`, `One-Time` | Avoids surprise paywalls |
-| **Verified** | `YYYY-MM-DD` (displayed as `Dec 2026`) | Shows when the link, pricing, and ad status were last checked |
+| **Verified** | `YYYY-MM-DD` (displayed as `Updated: 30.12.2026`) | Shows when the link, pricing, and ad status were last checked |
 
 ---
 
@@ -102,7 +102,8 @@ See **[About](/about/#licenses)** for how IPKB.in itself is licensed.
 - **[Directory](/directory/)** — Free, open-source & privacy-friendly picks across **Android Apps**, **Windows & Desktop**, **Cloud & Encryption**, **CLI & Termux**, **Web & Dev Tools**, and **Alternatives**.
 - **[Guides](/guides/)** — Organized into 4 formats: **Playbooks**, **Tutorials**, **Checklists**, and **Reference**.
 - **[Apps](/apps/)** — Independent apps built here (starting with **[Money Manager](/apps/money-manager/)**) with downloads, checksums, and docs.
-- **[Contribute](/contribute/)** — YAML/Markdown formats, image rules, and GitHub PR workflow (`docs/directory/`, `docs/guides/`, `public/images/guides/` only).
+- **[Contribute](/contribute/)** — YAML/Markdown formats, image rules, and GitHub PR workflow (`docs/directory/data/*.yaml`, `docs/guides/*/*.md`, `public/images/guides/*` only).
+- **[Changelog](/changelog/)** — Site features, design updates, schema rules, and infrastructure changes.
 - **Search (`Ctrl+K` / `⌘+K`)** — Local **Pagefind** search that runs entirely in your browser with zero tracking.
 
 ---
