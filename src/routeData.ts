@@ -45,6 +45,19 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     starlightRoute.editUrl = undefined;
   }
 
+  // Cap /changelog/ right-side TOC to the latest 30 `##` date entries
+  if (segments[0] === 'changelog' && starlightRoute.toc) {
+    let h2Count = 0;
+    starlightRoute.toc.items = starlightRoute.toc.items.filter((item) => {
+      if (item.slug === '_top') return true;
+      if (item.depth === 2) {
+        h2Count += 1;
+        return h2Count <= 30;
+      }
+      return h2Count <= 30;
+    });
+  }
+
   // Inject dynamic YAML sub-category headings into Starlight's right TOC
   if (isDirectorySubpage) {
     const slug = segments[1];

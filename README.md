@@ -3,6 +3,7 @@
 A fast, static, ad-free, open-source hub for vetted free/FOSS tools, practical guides, and indie apps.
 
 - **Live site:** https://ipkb.in
+- **Changelog:** [docs/changelog.md](./docs/changelog.md) (live: https://ipkb.in/changelog/)
 - **Maintainer:** [Pradyumna Behera](https://pkbehera.in)
 - **Offline Markdown Mirror:** [Download `.zip`](https://github.com/pkbehera-dev/ipkb.in/archive/refs/heads/main.zip)
 
@@ -22,11 +23,13 @@ docs/
 ├── start/             # Onboarding, safety basics, SHA-256 verification
 ├── contribute/        # Directory rules, guide writing rules, PR workflow
 ├── about.md
+├── changelog.md       # Site feature/design/schema changelog (auto-capped to latest 30)
 ├── privacy.md
 ├── transparency.md
 └── index.mdx          # Homepage
 src/
 ├── components/        # Custom Header, Hero, Footer, Sidebar, dynamic cards, React islands
+├── plugins/           # Build-time Astro integration (limit-changelog.mjs)
 ├── styles/            # Light / Dark / AMOLED themes + 5 switchable accent colors
 ├── content.config.ts  # Zod-validated collection loader pointing to ./docs
 └── routeData.ts       # Sidebar & "Edit page" visibility rules
@@ -38,7 +41,7 @@ public/                # favicon.svg, favicon.ico, apple-touch-icon.png, og-imag
 ## Tech Stack
 
 - **Framework:** [Astro](https://astro.build/) + [Starlight](https://starlight.astro.build/) (pure static HTML output in `dist/`)
-- **Interactivity:** Minimal **React islands** (`@astrojs/react`) only where needed (e.g., `AppearanceToggle.tsx`)
+- **Interactivity:** Minimal **React islands** (`@astrojs/react`) only where needed (`AppearanceToggle.tsx`, `MobileNav.tsx`)
 - **Search:** Built-in **Pagefind** static search (client-side, zero backend)
 - **Validation:** **Zod** frontmatter schemas in `src/content.config.ts`
 - **Hosting:** **Cloudflare Pages** (build command: `npm run build`, output: `dist`)
@@ -88,6 +91,7 @@ See **[docs/contribute/index.md](./docs/contribute/index.md)** (or https://ipkb.
 ## Governance, Security & Legal
 
 - **Contributing guide:** [CONTRIBUTING.md](./CONTRIBUTING.md)
+- **Developer & AI agent guide:** [AGENTS.md](./AGENTS.md)
 - **Code of Conduct:** [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
 - **Security Policy:** [SECURITY.md](./SECURITY.md) & [`/.well-known/security.txt`](./public/.well-known/security.txt)
 - **Automated CI:** `.github/workflows/ci.yml` (Zod + Astro build + PR scope gate + `≤ 300 KB` image check) & `.github/workflows/link-check.yml` (weekly Lychee check)

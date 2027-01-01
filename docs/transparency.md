@@ -18,11 +18,11 @@ next: false
 Everything is intentionally simple, static, and easy to audit:
 
 - **Framework:** **Astro** + **Starlight** (pure static HTML output in `dist/`, no backend runtime or database).
-- **Interactivity:** Minimal **React island** only where needed (`AppearanceToggle.tsx` for Light / Dark / AMOLED + 5 accent colors).
+- **Interactivity:** Minimal **React islands** only where needed (`AppearanceToggle.tsx` on desktop and `MobileNav.tsx` on mobile/tablet for Light / Dark / AMOLED + 5 accent colors).
 - **Content & Data:** Plain **Markdown / MDX** guides under `docs/guides/` and **Zod-validated YAML** tool listings under `docs/directory/data/` — live counts, sidebars, and tables are all generated at build time.
 - **Search:** **Pagefind** static search index built at deploy time — runs locally inside your browser with zero external search APIs.
 - **Hosting & CDN:** **Cloudflare Pages** (free tier for static sites, automatic HTTPS, global edge caching).
-- **Source & Mirrors:** Public on **[GitHub](https://github.com/pkbehera-dev)** with a direct **[raw `.zip` mirror](https://github.com/pkbehera-dev/ipkb.in/archive/refs/heads/main.zip)**.
+- **Source & Mirrors:** Public on **[GitHub](https://github.com/pkbehera-dev/ipkb.in)** with a direct **[raw `.zip` mirror](https://github.com/pkbehera-dev/ipkb.in/archive/refs/heads/main.zip)** and a public **[Changelog](/changelog/)**.
 
 ---
 

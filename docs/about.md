@@ -36,6 +36,7 @@ IPKB.in keeps a **maintained, SFW, and legal** collection where:
 - **[Guides](/guides/)** — **Playbooks**, **Tutorials**, **Checklists**, and **Reference** (snippets, cheat sheets, templates).
 - **[Apps](/apps/)** — Independent software built under IPKB.in, starting with **[Money Manager](/apps/money-manager/)** (`v1.3.0`, offline-first Android app).
 - **[Contribute](/contribute/)** — Rules, YAML/Markdown formats, and GitHub PR workflow.
+- **[Changelog](/changelog/)** — Site features, design updates, schema rules, and infrastructure changes (latest 30 entries).
 
 ---
 
